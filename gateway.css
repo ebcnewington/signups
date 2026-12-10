@@ -1,21 +1,34 @@
 :root {
   color-scheme: light;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: #f8f4eb;
-  color: #232323;
 }
-[hidden] { display: none !important; }
-body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; }
-main { box-sizing: border-box; width: min(36rem, 100%); padding: clamp(1.5rem, 6vw, 3rem); text-align: center; }
-.brand { display: inline-grid; place-items: center; background: #044f56; color: #f8f4eb; border-radius: .6rem; padding: .75rem 1rem; margin-bottom: 1.65rem; }
-.brand img { display: block; width: min(180px, 100%); height: 56px; object-fit: contain; font-size: .85rem; }
-h1 { margin: .5rem 0; color: #044f56; font-size: clamp(1.35rem, 5vw, 1.85rem); font-weight: 700; line-height: 1.25; }
-#message { margin: .75rem auto 0; max-width: 28rem; color: #505652; font-size: .98rem; line-height: 1.55; }
-.spinner { box-sizing: border-box; width: 42px; height: 42px; margin: 0 auto 1rem; border: 3px solid #044f5626; border-top-color: #9c6a12; border-radius: 50%; animation: spin 1s linear infinite; }
-#continue { display: inline-block; margin-top: 1.5rem; padding: .65rem .8rem; color: #044f56; font-size: .9rem; text-underline-offset: .25em; }
-.opening #continue { animation: reveal 0s 2.5s both; }
-a:focus-visible { outline: 2px solid #044f56; outline-offset: 4px; border-radius: 3px; }
-noscript p { font-size: .9rem; line-height: 1.5; }
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes reveal { from { visibility: hidden; } to { visibility: visible; } }
-@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+
+body {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  place-items: center;
+}
+
+.spinner {
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  border: 3px solid #044f5626;
+  border-top-color: #044f56;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.spinner.is-idle {
+  animation: none;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: none; }
+}

@@ -29,16 +29,10 @@ function signupDestination(search, hash) {
 if (typeof document !== 'undefined') {
   const destination = signupDestination(location.search, location.hash);
   if (destination) {
-    const meal = new URL(destination).searchParams.get('module') === 'meal-train';
-    document.querySelector('main').classList.add('opening');
-    document.getElementById('heading').textContent = meal ? 'Opening your Meal Train' : 'Opening your signup';
-    document.getElementById('spinner').hidden = false;
-    document.getElementById('message').textContent = 'Taking you to the signup page…';
-    const next = document.getElementById('continue');
-    next.href = destination;
-    next.hidden = false;
     location.replace(destination);
   } else {
-    document.getElementById('message').textContent = 'This signup link is incomplete. Ask your organizer for a fresh link.';
+    const spinner = document.getElementById('spinner');
+    spinner.classList.add('is-idle');
+    spinner.setAttribute('aria-label', 'This signup link is incomplete. Ask your organizer for a fresh link.');
   }
 }
