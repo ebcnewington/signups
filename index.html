@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https://firebasestorage.googleapis.com; base-uri 'none'; form-action 'none'">
   <title>Emmanuel Signups</title>
-  <link rel="stylesheet" href="gateway.css">
-  <script src="gateway.js" defer></script>
+  <link rel="stylesheet" href="gateway.css?v=2">
+  <script src="gateway.js?v=2" defer></script>
 </head>
 <body>
   <main>
-    <p class="label">Emmanuel Baptist Church</p>
-    <h1>Emmanuel Signups</h1>
+    <div class="brand"><img src="https://firebasestorage.googleapis.com/v0/b/standards-site-beta.appspot.com/o/documents%2Feb43a98f3e2%2Fb18a34a75a9%2FEBC%20-%20Primary_3.svg?alt=media&amp;token=a612b8f2-e8b0-4b05-b441-0b1d6b033a51" alt="Emmanuel Baptist Church" width="180" height="56" referrerpolicy="no-referrer"></div>
+    <div id="spinner" class="spinner" hidden aria-hidden="true"></div>
+    <h1 id="heading">Emmanuel Signups</h1>
     <p id="message" role="status">Open the signup link shared by your organizer.</p>
-    <a id="continue" hidden rel="noreferrer">Continue to signup</a>
+    <a id="continue" hidden rel="noreferrer">Continue directly</a>
     <noscript><p>JavaScript is needed to open this short link. Ask your organizer for the direct signup link.</p></noscript>
   </main>
 </body>
